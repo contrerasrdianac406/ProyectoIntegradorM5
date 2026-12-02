@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="Commerce">
+  <defs>
+    <linearGradient id="op1" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#op1)"/>
+  <path d="M20 25h24l-2.1 19.2a4.5 4.5 0 0 1-4.5 4.3H26.6a4.5 4.5 0 0 1-4.5-4.3L20 25Z" fill="#fff"/>
+  <path d="M26 25v-2.5a6 6 0 0 1 12 0V25" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+</svg>

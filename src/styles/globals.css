@@ -1,0 +1,328 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+/* ============================================================================
+   Estilos globales (CSS plano, usando las variables de theme.css)
+   Capas: base = elementos | components = clases reutilizables
+   Al estar en capas, las utilidades de Tailwind (ej. py-0) pueden sobrescribir.
+   ============================================================================ */
+
+    @layer base {
+    html {
+        scroll-behavior: smooth;
+        color-scheme: light;
+    }
+
+    .dark {
+        color-scheme: dark;
+    }
+
+    body {
+        min-height: 100vh;
+        background-color: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        font-size: var(--text-body);
+        line-height: var(--text-body--line-height);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--foreground);
+    }
+
+    h1 {
+        font-size: var(--text-display);
+        line-height: var(--text-display--line-height);
+    }
+
+    h2 {
+        font-size: var(--text-title);
+        line-height: var(--text-title--line-height);
+    }
+
+    h3 {
+        font-size: var(--text-body-lg);
+        line-height: var(--text-body-lg--line-height);
+    }
+
+    h4,
+    h5,
+    h6 {
+        font-size: var(--text-body);
+        line-height: var(--text-body--line-height);
+    }
+
+    p {
+        font-size: var(--text-body);
+        line-height: var(--text-body--line-height);
+    }
+
+    small {
+        font-size: var(--text-caption);
+        line-height: var(--text-caption--line-height);
+        color: var(--muted-foreground);
+    }
+
+    a {
+        color: var(--brand);
+        text-underline-offset: 4px;
+        transition: color 150ms ease;
+    }
+
+    a:hover {
+        color: var(--brand-hover);
+        text-decoration-line: underline;
+    }
+
+    section {
+        padding-block: var(--spacing-section);
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
+
+    button {
+        cursor: pointer;
+        transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        font-size: var(--text-body);
+        line-height: var(--text-body--line-height);
+        color: var(--foreground);
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-control);
+        transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--muted-foreground);
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 40%, transparent);
+    }
+
+    label {
+        font-size: var(--text-caption);
+        line-height: var(--text-caption--line-height);
+        font-weight: 500;
+        color: var(--foreground);
+    }
+
+    ::selection {
+        background-color: var(--brand-soft);
+        color: var(--foreground);
+    }
+    }
+
+    @layer components {
+    .appContainer {
+        width: 100%;
+        max-width: var(--container-page);
+        margin-inline: auto;
+        padding-inline: var(--spacing-gutter);
+    }
+
+    .appHeader {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        padding-inline: var(--spacing-gutter);
+        background-color: color-mix(in oklab, var(--surface) 80%, transparent);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(8px);
+    }
+
+    .appHeaderInner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-gutter);
+        padding-block: calc(var(--spacing-gutter) * 0.75);
+    }
+
+    .appHeaderBrand {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing-gutter) * 0.5);
+    }
+
+    .appHeaderActions {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-gutter);
+    }
+
+    .appHeaderActions svg {
+        width: var(--size-icon);
+        height: var(--size-icon);
+    }
+
+    .appHeaderThemeToggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Tema claro: se ve la luna. Tema oscuro: se ve el sol. */
+    .appHeaderIconSun {
+        display: none;
+    }
+
+    .dark .appHeaderIconMoon {
+        display: none;
+    }
+
+    .dark .appHeaderIconSun {
+        display: block;
+    }
+
+    .productGrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--spacing-gutter);
+    }
+
+    @media (min-width: 48rem) {
+        .productGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 64rem) {
+        .productGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    .productCard {
+        overflow: hidden;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-card);
+        transition: box-shadow 200ms ease;
+    }
+
+    .productCard:hover {
+        box-shadow: var(--shadow-popover);
+    }
+
+    .price {
+        font-family: var(--font-display);
+        font-size: var(--text-title);
+        line-height: var(--text-title--line-height);
+        font-weight: 700;
+        color: var(--foreground);
+    }
+
+    .priceOld {
+        font-size: var(--text-caption);
+        line-height: var(--text-caption--line-height);
+        color: var(--muted-foreground);
+        text-decoration-line: line-through;
+    }
+
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.125rem 0.5rem;
+        font-size: var(--text-caption);
+        line-height: var(--text-caption--line-height);
+        font-weight: 500;
+        border-radius: var(--radius-pill);
+    }
+
+    .badgeSale {
+        background-color: var(--danger-soft);
+        color: var(--danger);
+    }
+
+    .badgeNew {
+        background-color: var(--success-soft);
+        color: var(--success);
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: var(--text-body);
+        line-height: var(--text-body--line-height);
+        font-weight: 500;
+        border-radius: var(--radius-control);
+        transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+    }
+
+    .btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+
+    .btnPrimary {
+        background-color: var(--brand);
+        color: var(--brand-foreground);
+    }
+
+    .btnPrimary:hover {
+        background-color: var(--brand-hover);
+    }
+
+    .btnSecondary {
+        background-color: var(--surface);
+        color: var(--foreground);
+        border: 1px solid var(--border);
+    }
+
+    .btnSecondary:hover {
+        background-color: var(--surface-muted);
+    }
+
+    .btnGhost {
+        background-color: transparent;
+        color: var(--brand);
+    }
+
+    .btnGhost:hover {
+        background-color: var(--brand-soft);
+    }
+    }
