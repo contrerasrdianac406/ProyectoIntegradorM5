@@ -1,5 +1,6 @@
 import type { JSX } from'react';
-import Header from './components/Header'
+import {Header} from './components/Header'
+import {ProductList} from './components/ProductList'
 
 
 
@@ -7,7 +8,7 @@ function App () :JSX.Element {
   return (
     <div>
       < Header />
-      <h1> productos</h1>
+      <ProductList />
       </div>
   );
 }
