@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { CartContext } from "./CartContext";
 import type { CartItem } from "../../types/cartItem.types";
 import type { Product } from "../../types/product.types";
@@ -58,13 +58,43 @@ export const CartProvider = ({children}:{children: ReactNode}) => {
     );
     };
     // permite eliminar objetos del carrito, si ! es diferente del id lo dejo pasar
-    const removeFormCart =(id:string) => {
+    const removeFromCart =(id:string) => {
         setItems((prev) =>
             prev.filter((item)=> item.product.id !==id),
         );
     };
     // permite vaciar el carrito 
     const clearCart =() => setItems([]);
+
+
+    //*4. se crea use memo para que solo se actualiza items, mas cambia o re-renderiza las funciones que estan dentro 
+        const value = useMemo(() => {
+            return{
+                //*Estados:
+                items,
+                //*Estados dereivados
+                totalItems,
+                totalPrice,
+
+                //*Acciones (Modifican el Estados):
+                addToCart,
+                decrementQuantity,
+                removeFromCart,
+                clearCart,
+            };
+
+        },[items]);
+        
+        //* 5. Valores expuestos a componentes que lo consumen:
+        return(
+            <CartContext.Provider 
+            value={value}
+        >
+            {children}
+            </CartContext.Provider>
+
+        );
+        
 
     return (
         <CartContext.Provider
@@ -79,7 +109,7 @@ export const CartProvider = ({children}:{children: ReactNode}) => {
 
             addToCart:addToCart,
             decrementQuantity:decrementQuantity,
-            removeFromCart:removeFormCart,
+            removeFromCart:removeFromCart,
             clearCart:clearCart,
         }}
         >{children}
