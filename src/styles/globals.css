@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 @import './theme.css';
+@import './header.css';
+@import './cartList.css';
 
 /* ============================================================================
    Estilos globales (CSS plano, usando las variables de theme.css)
@@ -155,60 +157,6 @@
         max-width: var(--container-page);
         margin-inline: auto;
         padding-inline: var(--spacing-gutter);
-    }
-
-    .appHeader {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        padding-inline: var(--spacing-gutter);
-        background-color: color-mix(in oklab, var(--surface) 80%, transparent);
-        border-bottom: 1px solid var(--border);
-        backdrop-filter: blur(8px);
-    }
-
-    .appHeaderInner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--spacing-gutter);
-        padding-block: calc(var(--spacing-gutter) * 0.75);
-    }
-
-    .appHeaderBrand {
-        display: flex;
-        align-items: center;
-        gap: calc(var(--spacing-gutter) * 0.5);
-    }
-
-    .appHeaderActions {
-        display: flex;
-        align-items: center;
-        gap: var(--spacing-gutter);
-    }
-
-    .appHeaderActions svg {
-        width: var(--size-icon);
-        height: var(--size-icon);
-    }
-
-    .appHeaderThemeToggle {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    /* Tema claro: se ve la luna. Tema oscuro: se ve el sol. */
-    .appHeaderIconSun {
-        display: none;
-    }
-
-    .dark .appHeaderIconMoon {
-        display: none;
-    }
-
-    .dark .appHeaderIconSun {
-        display: block;
     }
 
     section:has(> .productGrid) {

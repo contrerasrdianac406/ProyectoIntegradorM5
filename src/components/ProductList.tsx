@@ -1,6 +1,10 @@
-export const products = [
+import { useCart } from "../contexts/cart/useCart";
+import type { Product } from "../types/product.types";
+
+
+export const products:Product [] = [
   {
-    id: 1,
+    id: "1",
     name: 'Audífonos Inalámbricos Pro',
     image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
     description: 'Audífonos Bluetooth con cancelación activa de ruido y hasta 30 horas de batería.',
@@ -8,7 +12,7 @@ export const products = [
     stock: 15,
   },
   {
-    id: 2,
+    id: "2",
     name: 'Teclado Mecánico RGB',
     image: 'https://images.unsplash.com/photo-1520092352425-9699926a9b0b?auto=format&fit=crop&w=600&q=80',
     description: 'Teclado mecánico compacto con switches táctiles e iluminación personalizable.',
@@ -16,7 +20,7 @@ export const products = [
     stock: 8,
   },
   {
-    id: 3,
+    id: "3",
     name: 'Mouse Ergonómico Inalámbrico',
     image: 'https://images.unsplash.com/photo-1752421418197-316654990dea?auto=format&fit=crop&w=600&q=80',
     description: 'Mouse óptico de alta precisión con diseño ergonómico y batería recargable.',
@@ -24,7 +28,7 @@ export const products = [
     stock: 22,
   },
   {
-    id: 4,
+    id: "4",
     name: 'Monitor LED 24" Full HD',
     image: 'https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=600&q=80',
     description: 'Pantalla IPS antirreflejo de 24 pulgadas con frecuencia de actualización de 75 Hz.',
@@ -32,7 +36,7 @@ export const products = [
     stock: 5,
   },
   {
-    id: 5,
+    id: "5",
     name: 'Mochila para Laptop 15.6"',
     image: 'https://images.unsplash.com/photo-1596273501583-5bdb2c7220d9?auto=format&fit=crop&w=600&q=80',
     description: 'Mochila resistente al agua con compartimento acolchado para portátil y puerto USB.',
@@ -42,7 +46,7 @@ export const products = [
 ];
 
 export function ProductList (){
-
+    const {addToCart} = useCart();
     return (
         <section>
             <h1> Nuestros productos</h1>
@@ -54,7 +58,7 @@ export function ProductList (){
                         width="200"
                         loading="lazy"
                         />
-                        <button onClick={() => window.confirm ("¿Agregar al carrito?")}>
+                        <button onClick={() => addToCart(product)}>
                             Agregar al carrito
                         </button>
                         <h3>{product.name}</h3>
