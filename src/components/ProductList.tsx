@@ -10,6 +10,7 @@ export const products:Product [] = [
     description: 'Audífonos Bluetooth con cancelación activa de ruido y hasta 30 horas de batería.',
     price: 89.99,
     stock: 15,
+    categoryId:"accessories"
   },
   {
     id: "2",
@@ -18,6 +19,7 @@ export const products:Product [] = [
     description: 'Teclado mecánico compacto con switches táctiles e iluminación personalizable.',
     price: 64.5,
     stock: 8,
+    categoryId:"accessories"
   },
   {
     id: "3",
@@ -26,6 +28,7 @@ export const products:Product [] = [
     description: 'Mouse óptico de alta precisión con diseño ergonómico y batería recargable.',
     price: 34.99,
     stock: 22,
+    categoryId:"accessories"
   },
   {
     id: "4",
@@ -34,14 +37,16 @@ export const products:Product [] = [
     description: 'Pantalla IPS antirreflejo de 24 pulgadas con frecuencia de actualización de 75 Hz.',
     price: 179.0,
     stock: 5,
+    categoryId:"monitors"
   },
   {
     id: "5",
     name: 'Mochila para Laptop 15.6"',
     image: 'https://images.unsplash.com/photo-1596273501583-5bdb2c7220d9?auto=format&fit=crop&w=600&q=80',
     description: 'Mochila resistente al agua con compartimento acolchado para portátil y puerto USB.',
-    price: 42.0,
+    price: 42.10,
     stock: 12,
+    categoryId:"accessories"
   },
 ];
 

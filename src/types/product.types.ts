@@ -1,3 +1,5 @@
+export type CategoryId = "accessories"| "monitors"| "notebooks"
+
 export interface Product {
     id: string;
     name: string;
@@ -5,4 +7,9 @@ export interface Product {
     description: string;
     price: number;
     stock: number;
+    categoryId:string;
+    createdAt?: Date;
+    updatedAt?:Date;
+
+
 }
